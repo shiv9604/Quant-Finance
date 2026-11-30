@@ -97,6 +97,18 @@ quoting starts.
 - [x] Lead sources (exchange listing teams, launchpads, VCs, visibly thin books)
 - [x] Competitors; qualification questions; outreach
 
+## Layer 7B — Perpetual Futures MM as a Service ✅ Done 2026-11-30 (added at founder request; taught before Layer 8)
+Why: our engine is perps-native, so a perps service could be the fastest first revenue path. Not the old own-book rebate model: here the client pays and the client's margin is at risk.
+- [x] Perps recap for this business (mark price, funding, margin, leverage, liquidation, ADL)
+- [x] Who lists perps and who buys MM (CEX lists it; perp DEXs; project-paid vs exchange-paid)
+- [x] Exchange-side MM agreements (stipend, rebates, fee tiers, KPIs, capital or loans)
+- [x] Whose margin is it (client sub-account vs exchange capital vs our own book) and who keeps PnL
+- [x] Inventory and hedging on perps (shorting, delta-neutral, cross-venue hedge, funding exposure)
+- [x] Perps-specific risks (liquidation, ADL, funding spikes, index/oracle manipulation, pre-market perps)
+- [x] Pricing a perps service vs the spot rate card
+- [x] Contract and compliance differences (derivatives rules, restricted users, exchange agreements)
+- [x] Fit with our engine and the HTX/GRVT relationships
+
 ## Layer 8 — Sales Conversation and Negotiation
 - [ ] Discovery call structure; proposal; objection handling
 - [ ] Mock calls: price-sensitive founder, demanding founder, red-flag founder (asks for wash trading)

@@ -5583,5 +5583,49 @@ Observer (`scripts/observer`) already measures spread and book depth, but only f
 - Real reply and conversion rates once outreach starts (replace the rough funnel numbers after ~100 contacts).
 - Gateway integration time per new venue versus the 4–8 week sales window.
 
+### MMaaS Layer 7B — Perpetual Futures MM as a Service
+*Done 2026-11-30 (added at founder request so perps is not a blind spot). Gaps: KCMME `learning/gaps` → `retainer-mm-gaps.md` (Layer 7B section).*
+
+#### Founder strategy decision (2026-11-30)
+Spot retainer clients first (fixed fees, no trading risk on our capital). Use that income to hire quant engineers who cut our cost per $1k traded on every venue. Join perps exchange programs on our own capital only once they are measured robustly EV-positive (measure-first rule: test small on the venue's real infra such as colocation, over 2–4 weeks including volatile days, with every cost counted; otherwise "not worth even $100"). Perps *service* deals (client capital + fixed fee) are taken opportunistically. The own-book perps rebate model was tested on Binance, GRVT, HTX and KuCoin and was loss-making (thin spread, high adverse selection).
+
+#### Perps basics for this business
+A perp follows a token's price with no expiry; you post USDT margin and never own the token. Index = average spot price on several venues; mark price = fair price built from the index and used for PnL and liquidation; funding = payment every 8h (1h on some venues), longs pay shorts when the perp is above the index; leverage = position ÷ margin; liquidation = forced close when losses reach the minimum margin; ADL = when the insurance fund is empty, the venue force-closes the most profitable, most leveraged positions on the other side to cover a bust trader's extra loss (it can close one leg of our hedge).
+Why no tokens are needed: on spot, a sale delivers the token, so asks need inventory (hence the token loan); on perps, selling opens a short settled in USDT, so anyone with USDT quotes both sides. The token-loan problem is replaced by liquidation and funding risk.
+
+#### Who lists and who pays
+CEX perps: the exchange decides to list and runs MM programs, so the buyer is the exchange. Perp DEXs (GRVT, Hyperliquid, dYdX) pay MMs to bootstrap markets; on Hyperliquid HIP-3 anyone can deploy a perp, but the deployer must stake about 500k HYPE (~$25M at launch), so there are few such clients. Pre-market perps trade before spot exists. Project-paid perps are rare (thin perps cause liquidation cascades that hurt spot).
+Research 2026-11-30: exchanges almost never pay perps MMs a retainer. They pay rebates and fee tiers (Bybit, BitMEX, Aster), maker-volume reward pools (Backpack ~$300k/month across MMs; Derive token pools), and occasionally small stipends only to already-large MMs (OPNX $5k/month at ≥5% BTC/ETH maker share). Retainers appear at small regulated venues (CFTC filings). No program found supplies MM capital.
+
+#### Exchange-side MM agreements
+Obligations: uptime (90–95%), max spread (10–20 bps), min depth, a market list (often long-tail), maker-share tiers, monthly measurement, tier loss for misses. Rewards: maker rebate, taker discount, reward pools, stipend (rare), capital loans or deposit-unlocked tiers, tech perks. Rewards 1–3 are paid per trade: profit = spread + rebate − adverse selection − hedge − funding − capital cost. Kestrel: 0.5 bp on $10M = $500, a $50k loan at 5.5% = ~$230, 1 bp net adverse selection = −$1,000, so ~−$730/month. Only the stipend does not depend on trading, so only a stipend (with someone else's capital) makes it a service.
+
+#### Whose margin
+A own book (our USDT and PnL; tested, loss-making). B client-funded sub-account, trade-only keys, client keeps PnL and rebates, fixed fee (the only fit; same as the spot retainer). C exchange loan (must be repaid, so it is A with borrowed money plus interest; a loan doesn't change per-trade economics, it just loses faster and bigger). D hybrid (client margin + fee + bonus). Setup B clients: projects with their own DEX perp, perp DEXs launching markets, HIP-3 deployers.
+
+#### Inventory and hedging
+Inventory = net position; delta-neutral = no net exposure; basis = price gap between markets. Tools: quote skew (free, slow), cross-venue hedge (fees + slippage + basis), spot hedge. Rule: fewer hedge options means wider and smaller quotes (only market, e.g. pre-market: skew only, wide spread, small size, low max position, low leverage); a hedge venue allows tighter and bigger quotes. In setup B, hedge costs, funding and the hedge account are the client's.
+
+#### The seven perps risks and defences
+1 Liquidation: leverage ≤3×, margin buffer, margin-ratio alert. 2 ADL: watch the venue indicator, re-hedge at once. 3 Funding spikes: normally ~0.01%/8h, hyped tokens 0.5–2%/8h ($100k at 0.5% = $1,500/day); an MM is usually against the crowd and receives on the main book, but the hedge leg can pay (DEX +0.2% vs Binance −1% = −0.8%/8h = $2,400/day); defences: shrink or move the position before funding time (taker fee ≪ funding, watch slippage and hourly-funding venues), choose the cheaper hedge venue. 4 Index/oracle manipulation (Mango Markets 2022, ~$110M; Hyperliquid JELLY, March 2025): check which spot venues feed the index and how thin they are; small size; pause when mark ≠ our fair value. 5 Pre-market perps: no index; snaps 30–50% to spot at launch; be flat before launch. 6 Liquidation cascades (October 2025, ~$19B liquidated in one day): position cap, auto-widen, cascade detector, written volatility-pause clause that does not count against uptime (with exchanges it protects tier and stipend; with clients it prevents a breach dispute). 7 Venue failure (FTX 2022; Bybit ~$1.5B hack, Feb 2025): due diligence, keep only the needed margin; the client sweeps the excess because our keys are trade-only, and we advise when.
+
+#### Pricing (proposal; founder decides at the first perps deal)
+Same rate card (setup $5k, $5k/month first market per venue, $3k extra pair); hedge leg included on venues we already run; pre-market +20–30%; optional bonus on spread/depth/uptime, never volume. Be honest about the total: fee + client trading PnL + funding + fees, capped by the max-loss limit (e.g. $5k fee + $10k max loss = worst month $15k). With an exchange as client: only their capital plus a fixed stipend; decline rebates on our capital.
+
+#### Contract and compliance
+Perps are derivatives: restricted for US persons (CFTC); not covered by MiCA (MiFID II in the EU); running a perps book for others may need a licence, so this is added to the lawyer question (Georgia NBG plus client and venue jurisdictions); check that client, Kosashi and venue may all deal with each other; same conduct rules, and never use our quotes to move an index.
+Clauses beyond the spot term sheet: (1) margin/leverage cap; (2) max-loss limit and the action at it; (3) flatten rule; (4) volatility pause excluded from uptime; (5) funding, fees and hedge costs paid by the client; (6) hedge account in the client's name; (7) no liability for liquidation from venue events, ADL or venue failure (except gross negligence), plus a liability cap; (8) weekly report with PnL, funding, margin used and distance to liquidation; (9) **margin call procedure**: 24/7 emergency contact, "if leverage passes X, the client tops up within N hours, otherwise Kosashi reduces the position." Exchange MM agreements: check KPI definitions and measurement, clawbacks, termination; never sign a price-support clause.
+
+#### Scenario lessons
+- **NovaDEX offer** (10 long-tail perps, $3k/month total, 2 bp, $200k loan we repay, 95% uptime/15 bps/$10k depth on all, no pause, half the indexes single thin source): decline as offered. $300 per market is below our variable cost (rate card ≈ $32k for 10); a loan = our losses; a single thin index source = manipulation risk; no pause clause and all-or-nothing KPIs. Counter: 2 markets with deep index sources, venue-owned capital, rate-card fee (~$8k), pause clause, per-market KPIs; otherwise apply measure-first on 1–2 markets.
+- **02:00 fake index spike** (one thin source +25%, mark +9%, our DEX short $60k at 2.8× vs 3× cap): it is fake if only one source moved (compare other spot venues and the Binance perp = our fair value). Stop quoting and never add to the short. A delta-neutral hedge on Binance is good hygiene but does not prevent liquidation, because liquidation uses the DEX mark and Binance did not move. Funding (~$480) is not a fix. Only two levers exist: more margin (the client must add it, since our keys are trade-only) or a smaller position (we can buy back part of the short ourselves, locking in part of the loss; allowed by the flatten rule). Hence clause 9.
+
+#### Engine check (Step 4)
+`spine`: funding tracked for accounting (F-EX2, realisedPnl delta); liquidation/ADL detected after the fact from ACCOUNT_UPDATE (MirrorEventClass::LIQUIDATION); markPrice@1s used only as a liveness heartbeat; daily-drawdown check stops the engine. Older branch has Bybit, Bitget, BitMEX, Gate.io gateways and a hedge router/controller; no GRVT gateway. New gaps: liquidation-distance/margin monitor + margin-call alert (High); mark-vs-fair-value divergence pause (High); funding-aware position control (Medium); auto re-hedge after an external position change (Medium); volatility-pause mode with uptime accounting (Medium); pre-market mode (Low).
+
+#### Knowledge gaps to revisit
+- Real stipend levels at perp DEXs if one approaches us (only public examples so far).
+- Whether running a client-funded perps book from Georgia needs a derivatives licence (lawyer).
+
 ### MMaaS Layer 8 — Sales Conversation and Negotiation
 *(Pending)*
