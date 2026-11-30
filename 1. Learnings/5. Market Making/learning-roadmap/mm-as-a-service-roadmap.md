@@ -92,10 +92,10 @@ quoting starts.
 - [x] Pricing tiers; who keeps trading PnL
 - [x] What a retainer book is worth to Kosashi
 
-## Layer 7 — Market and Pipeline
-- [ ] Buyer types (pre-TGE, newly listed, unhappy with current MM)
-- [ ] Lead sources (exchange listing teams, launchpads, VCs, visibly thin books)
-- [ ] Competitors; qualification questions; outreach
+## Layer 7 — Market and Pipeline ✅ Done 2026-11-30
+- [x] Buyer types (pre-TGE, newly listed, unhappy with current MM)
+- [x] Lead sources (exchange listing teams, launchpads, VCs, visibly thin books)
+- [x] Competitors; qualification questions; outreach
 
 ## Layer 8 — Sales Conversation and Negotiation
 - [ ] Discovery call structure; proposal; objection handling

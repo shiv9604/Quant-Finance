@@ -61,6 +61,21 @@ This applies to: signal names (VPIN, OFI, TailScore), model types (EWMA, distrib
 Format: explain the term → ask if it landed → only proceed when confirmed.
 Goal: the user should never be reading through a topic while silently not understanding a foundational word.
 
+## Voice-Mode Response Format Rule (HARD — added 2026-11-30, PO directive)
+
+When teaching with voice mode on, every reply has two parts:
+
+1. **Screen part (TUI), always first.** The full lesson in normal readable terminal
+   format: a heading for the term, short bullet points or a numbered list, the
+   Kestrel example, and the quick-check question in bold at the end. Readable at a
+   glance by someone who was not listening.
+2. **Spoken part (the 🔊 line), last.** Says the same full content out loud in
+   natural speech (not a 1–3 sentence summary). It's spoken from the structured
+   points above, so the screen never has to be read from the spoken blob.
+
+Never put the lesson only in the spoken line. Never put a short summary in the
+spoken line when a term is being taught.
+
 ## Non-Quant Accessibility Rule (HARD — added 2026-08-21, PO directive)
 
 The learner is NOT from a quant/math/statistics background. Two obligations, everywhere

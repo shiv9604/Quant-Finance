@@ -5534,7 +5534,54 @@ MRR = monthly recurring fees (setup excluded); ARR = MRR × 12. Churn = clients 
 - Tax treatment of USDT revenue for the Georgian entity (accountant).
 
 ### MMaaS Layer 7 — Market and Pipeline
-*(Pending)*
+*Done 2026-11-30. Gaps: KCMME `learning/gaps` → `retainer-mm-gaps.md` (Layer 7 section).*
+
+#### ICP (ideal customer profile)
+A real token project with an identifiable team (private KYC is fine); funded or earning, so it can pay $5–15k/month for 6–12 months; listed on, or about to list on, 1–4 mid-tier CEXs (roughly $5M–200M market cap); can lend its own tokens and stablecoins via trade-only keys; wants healthy two-sided trading. Not ours: top-100 tokens (tier-1 territory), unfunded memes, anyone asking for volume, pumps or price support. A small venue alone is not a reason to say no; money and intent are.
+
+#### Buyer types
+- **Projects:** (1) pre-TGE, whose launch date is fixed and whose exchange may require an MM, so they are the warmest buyers; (2) adding a new exchange, with a listing deadline; (3) switchers unhappy with their MM (wide spread, thin book, vanishes in volatility), who understand the service but must trust us and exit a contract with a notice period of 30+ days, so they are slower; (4) foundations, which hold the treasury and are run by a small board (normal clients), and DAOs, where token holders vote on spending (forum proposal, then discussion, then a vote, then the smart contract pays). DAOs are slow (1–3 months), public (our price is visible) and want a track record, so they are a later target.
+- **People:** founder/CEO signs; treasury/finance lead pays and lends inventory (worries about the safety of funds, answered by trade-only keys); BD/listings lead is usually first contact; investors and advisors recommend.
+
+#### Trigger events (reach out 4–8 weeks before; setup takes 2–4 weeks)
+Token launch announced, new exchange listing announced, fundraise closed (money but no deadline yet, so a soft trigger), problem with the current MM or its contract ending, product moment (mainnet, partnership), big unlock (a real need for depth, but urgency about protecting the price is a red flag).
+
+#### Lead sources
+Warm: exchange listing teams (best; start with HTX and GRVT), launchpads and incubators, VCs and advisors (one fund = 20–30 portfolio projects, but they want a track record first), paid introducers (5%), inbound. Cold: public data (exchange announcement pages, launch calendars, fundraising trackers such as CryptoRank, CoinGecko new listings), X, Telegram, conferences. Warm converts many times better. Founder priority: exchange listing teams, then investors and advisors.
+
+#### Competitors and positioning
+Four groups: tier-1 (Wintermute, GSR, Flowdesk, Keyrock, Amber: $30–60k per exchange or loan + options, focused on big projects); mid-tier retainer MMs (Kairon Labs, Enflux, Gravity Team: $3–15k, our direct competition); cheap or shady volume sellers (Token Mirrors type, we compete on safety, not price); DIY bots (cheap, break in fast markets).
+Positioning: "A transparent, compliant MM for funded mid-tier projects: cash retainer, no token options, the project keeps custody and all trading profit, weekly reports."
+Reply to "a tier-1 offered loan + options, no monthly fee": (1) no price conflict, since our fee is the same whether the price goes up or down; (2) the client keeps custody and PnL, so we are not maximising our own trading profit; (3) options are not free (2% of supply at today's price can be worth millions if the token rises, and the MM sells into the client's price); (4) a token loan puts the client's tokens in the MM's hands. Weakness: no track record, countered with exchange references, weekly reports and a Health Check.
+
+#### Qualification (BANT + 3)
+Budget ($5k+/month for 6+ months, in stablecoins), Authority (founder or treasury lead in the conversation), Need (trigger, today's problem, venues and pairs), Timeline (listing date), plus Inventory (can lend tokens and stables into their own account), Integrity (KYB, no red-flag words) and Venues (ones we can run). Outcome: Qualified, Nurture (good project, not ready; e.g. no listing for 9 months, where Timeline decides) or Disqualify. ICP = looks right from outside; qualification = confirmed right from inside.
+
+#### Pipeline stages
+Target, Contacted, Replied, Discovery call, Qualified, Proposal sent, Negotiation, Won (KYB cleared, signed, first invoice paid), Live; plus Nurture and Lost (always with a reason). Every lead has a next action and a date; review weekly; a lead stuck 3+ weeks gets a push, Nurture or Lost.
+Funnel (cold, rough): 100 targets, ~20 replies, ~10 calls, ~5 qualified, ~3 proposals, ~1 client. Warm: ~1 client per 5–10 leads. Goal of 3 clients in 3 months = ~100 cold targets a month, or ~10 warm intros a month; front-load month 1 because deals take 4–8 weeks to close.
+
+#### Outreach
+Channels: Telegram (the main one in crypto), X DMs, email (foundations, formal teams), LinkedIn, intros with double opt-in (the connector checks with the founder first). First message under ~80 words: personal hook on their trigger, one line on what we do, one difference, one easy ask ("worth 20 minutes next week?"). No attachments, no volume or price promises, no hype words ("leading", "cutting-edge"), no pressure ("call today?"), never pretend to be the referrer.
+
+#### Follow-up cadence
+Day 0 first message; Day 3 one-line nudge; Day 7 add value (an order-book check of their market: depth within ±2%, the price impact of a $20k sell), which shows the need with numbers and proves skill while we have no track record; Day 14 polite close, then Nurture until the next trigger. Every follow-up adds something new. Recap the same day after a call; follow up 2–3 days after a proposal; a clear no means stop.
+
+#### Weekly sales routine (~10–12 h/week)
+Mon: hunt (~25 ICP-fit targets from announcement pages, trackers, calendars). Tue–Wed: warm intro asks first, then ~25 cold messages, plus due follow-ups. Thu: discovery calls, qualify, same-day recaps. Fri: pipeline review and Day-7 value messages. Scorecard: targets added, contacted, replies, calls, qualified, proposals.
+Kestrel timeline: an HTX listing 6 weeks away (found in week 1) leads to a call in week 2, signed in week 3, live a week before listing. Found 2 weeks out = too late. Timing from triggers is half the sale.
+Pricing reminder: Kestrel on 2 exchanges = $10k/month, $15k first invoice; only the new exchange = $5k/month, $10k first invoice. Always ask "only the new venue, or your existing ones too?" (an easy upsell).
+
+#### Scenario lessons
+- **Monday triage:** Orbit (raised $4M, GRVT listing in 5 weeks, already replied "send details") comes first: reply today and book a call rather than sending a deck; no intro needed since they already replied. Lattice (thin 3% spread, silent): Day-7 value message. Nimbus (DAO, unhappy with its MM): Nurture, light monthly touch, pitch after 1–2 clients. PepeMax (meme, "price for 10M volume"): one kind explanation, never quote a price for volume, outside the ICP; walk away if repeated, and write a call note.
+- **Orbit discovery call** (BD lead only, $3k budget, wants us to use our own tokens or lend to our wallet): A fails, B is a gap, Inventory fails (a different business model, and it breaks the custody policy; offer sub-account help). Conditional, not qualified. Hold the monthly price; the setup discount is for a **12-month term**, not for 2 exchanges (volume discount only at 3+). Don't send a term sheet to the BD lead alone at a $3k budget (it gets shelved or shopped around): send a same-day recap, get a founder call this week with the value case, then send the proposal the same day.
+
+#### Engine check (Step 4)
+Observer (`scripts/observer`) already measures spread and book depth, but only for Binance USDT-M perps; spine has HTX public-book scan scripts (research evidence). Gaps: no prospect Liquidity Health Check tool (High); no track-record evidence or sample client report (High); our warm-source venues (HTX, GRVT) have no spot gateway (existing L0 spot gap, now a sales blocker); no pipeline sheet/CRM (Low, business).
+
+#### Knowledge gaps to revisit
+- Real reply and conversion rates once outreach starts (replace the rough funnel numbers after ~100 contacts).
+- Gateway integration time per new venue versus the 4–8 week sales window.
 
 ### MMaaS Layer 8 — Sales Conversation and Negotiation
 *(Pending)*
